@@ -69,6 +69,15 @@
       # mains power. On battery it still suspends.
       services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
+      # Temporary: SSH over the LAN so nixos-anywhere can reinstall this machine as node-1.
+      services.openssh = {
+        enable = true;
+        settings.PasswordAuthentication = false;
+      };
+      users.users.root.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINb9tvj2b20Ck/sFVaF0v3yz9dFkMoe8d/lJe7qdUzec"
+      ];
+
       # Niri rendering override to fix slow external display and screen flickering
       programs.niri.package = lib.mkForce (
         self'.packages.myNiri.wrap {
